@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Skool Video Helper Pro",
+  "version": "2.0",
+  "description": "Skool page par videos detect karta hai aur local yt-dlp server se download karta hai (naam + metadata ke saath).",
+  "permissions": ["webRequest", "downloads", "storage", "activeTab", "scripting", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Skool Video Helper" }
+}

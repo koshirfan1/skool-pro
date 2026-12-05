@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 440px; font-family: system-ui, sans-serif; margin: 0; padding: 12px; font-size: 13px; color: #111; }
+  header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  header b { font-size: 15px; flex: 1; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #aaa; }
+  .dot.ok { background: #16a34a; } .dot.bad { background: #dc2626; } .dot.warn { background: #f59e0b; }
+  #srv { font-size: 11px; color: #555; }
+  #banner { font-size: 12px; background: #fff7ed; border: 1px solid #fdba74; padding: 6px 8px; border-radius: 6px; margin-bottom: 8px; display: none; }
+  label { display: block; font-size: 11px; color: #555; margin-bottom: 6px; }
+  input, select { width: 100%; box-sizing: border-box; padding: 5px 6px; border: 1px solid #ccc; border-radius: 6px; font-size: 13px; }
+  .item, .job { border: 1px solid #ddd; border-radius: 8px; padding: 8px; margin-bottom: 8px; }
+  .url { word-break: break-all; font-size: 11px; color: #555; margin: 4px 0 6px; max-height: 44px; overflow: hidden; }
+  button { padding: 5px 10px; margin-right: 6px; border: 0; border-radius: 6px; background: #4f46e5; color: #fff; cursor: pointer; font-size: 12px; }
+  button.sec { background: #e5e7eb; color: #111; }
+  button.red { background: #dc2626; }
+  .tag { font-size: 10px; background: #eef; padding: 1px 6px; border-radius: 4px; }
+  .bar { height: 6px; background: #e5e7eb; border-radius: 4px; overflow: hidden; margin: 6px 0; }
+  .bar > div { height: 100%; background: #4f46e5; }
+  .err { color: #b91c1c; font-size: 11px; word-break: break-word; }
+  .small { font-size: 11px; color: #666; }
+  h4 { margin: 12px 0 6px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+  <header><b>Skool Video Helper Pro</b><span id="srv"></span><span id="dot" class="dot"></span></header>
+  <div id="banner"></div>
+
+  <label>Video ka naam <input id="title"></label>
+  <label>Folder (course/community) <input id="folder"></label>
+
+  <div id="list"></div>
+  <button class="sec" id="rescan">Dobara scan</button>
+  <button class="sec" id="clear">Clear list</button>
+
+  <h4>Downloads <button class="sec" id="clearJobs" style="float:right;margin:0">Saaf karein</button></h4>
+  <div id="jobs"><div class="small">Abhi koi download nahi.</div></div>
+
+  <details id="settings">
+    <summary>Settings</summary>
+    <div style="margin-top:8px">
+      <label>Server token (server ke terminal mein dikhta hai) <input id="token" placeholder="paste token"></label>
+      <label>Server port <input id="port" type="number"></label>
+      <label>Quality
+        <select id="quality">
+          <option value="best">Best</option><option value="1080">1080p</option>
+          <option value="720">720p</option><option value="480">480p</option>
+          <option value="audio">Sirf audio (mp3)</option>
+        </select></label>
+      <label>Browser cookies (agar login ki zaroorat ho)
+        <select id="cookies">
+          <option value="">Nahi</option><option value="opera">Opera</option><option value="chrome">Chrome</option>
+          <option value="edge">Edge</option><option value="brave">Brave</option><option value="firefox">Firefox</option>
+        </select></label>
+      <label>Save folder (khali = Downloads/SkoolVideos) <input id="outDir" placeholder="D:\Videos"></label>
+      <button id="save">Save settings</button>
+    </div>
+  </details>
+  <div class="small" style="margin-top:8px">Video play karein taake link detect ho. Sirf apne account ke accessible content ke personal offline use ke liye.</div>
+  <script src="popup.js"></script>
+</body>
+</html>
